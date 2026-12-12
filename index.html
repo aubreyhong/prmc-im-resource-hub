@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRMC IM Resource Hub (Draft)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Schedules, policies, forms, and learning resources for PRMC Internal Medicine.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<script src="links-config.js"></script>
+<script>
+/* Apply the locked state before first paint so hub content never flashes. */
+(function(){var ok=false;try{var c=window.HUB_CONFIG||{};ok=!c.sitePasscode||sessionStorage.getItem("prmcHubUnlocked")==="1";}catch(e){}
+if(!ok)document.documentElement.classList.add("locked");})();
+</script>
+</head>
+<body>
+<!-- Site-wide passcode gate (shown only while <html> has class "locked") -->
+<div id="gate" class="gate" role="main" aria-labelledby="gate-title">
+  <form class="gate-card" id="gate-form" novalidate autocomplete="off">
+    <span class="brand-mark gate-mark" id="gate-mark" aria-hidden="true"></span>
+    <h1 id="gate-title" class="gate-title">PRMC IM Resource Hub</h1>
+    <p class="gate-sub">Palmdale Regional Medical Center</p>
+    <p class="gate-prompt" id="gate-prompt">Enter the program passcode to view PRMC IM resources.</p>
+    <label class="sr-only" for="gate-input">Program passcode</label>
+    <input class="gate-input" id="gate-input" type="password" placeholder="Passcode" autocomplete="current-password" aria-describedby="gate-error">
+    <p class="gate-error" id="gate-error" role="alert" hidden></p>
+    <button class="gate-btn" type="submit">Unlock</button>
+    <p class="gate-foot">Internal use only · Draft preview</p>
+  </form>
+</div>
+
+<div id="announce" class="announce" hidden></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" data-nav="top" aria-label="PRMC IM Resource Hub home">
+      <span class="brand-mark" id="brand-mark"></span>
+      <span class="brand-text">PRMC IM Resource Hub</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary"></nav>
+    <button class="pill-dark" id="quick-btn" type="button">Quick links</button>
+    <button class="pill-lock" id="lock-btn" type="button" title="Lock this site" aria-label="Lock this site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>Lock</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section id="schedule-view" class="sv" aria-labelledby="sv-title" hidden>
+    <a class="sv-back" id="sv-back" href="#top" data-back>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      Back to Hub
+    </a>
+    <div class="sv-head">
+      <span class="kicker sv-kicker">Schedules</span>
+      <h1 id="sv-title" tabindex="-1">Block &amp; Rotation Schedule</h1>
+      <p class="sv-sub" id="sv-sub"></p>
+    </div>
+
+    <div class="sv-tabs" role="tablist" aria-label="Schedule view">
+      <button class="sv-tab" id="tab-live" role="tab" type="button" data-tab="live" aria-controls="panel-live">Live Google Calendar</button>
+      <button class="sv-tab" id="tab-snapshot" role="tab" type="button" data-tab="snapshot" aria-controls="panel-snapshot">Local Preview Snapshot</button>
+    </div>
+
+    <div class="sv-panel" id="panel-live" role="tabpanel" aria-labelledby="tab-live" hidden>
+      <div class="sv-note" id="sv-note"></div>
+      <div class="sv-toolbar">
+        <label class="sv-select-wrap" id="sv-cal-wrap" hidden><span>Calendar</span><select id="sv-cal"></select></label>
+        <div class="sv-seg" id="sv-modes" role="group" aria-label="Calendar view">
+          <button type="button" data-mode="MONTH">Month</button>
+          <button type="button" data-mode="WEEK">Week</button>
+          <button type="button" data-mode="AGENDA">Agenda</button>
+        </div>
+        <a class="btn-solid" id="sv-open" href="#" target="_blank" rel="noopener noreferrer">Open in Google Calendar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+        </a>
+      </div>
+      <div class="sv-frame"><iframe id="sv-iframe" title="Block and Rotation Schedule (Google Calendar)" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+    </div>
+
+    <div class="sv-panel" id="panel-snapshot" role="tabpanel" aria-labelledby="tab-snapshot" hidden>
+      <div class="sv-note sv-note-info" id="sv-snap-note"></div>
+      <div id="sv-snap"></div>
+    </div>
+  </section>
+
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <span class="kicker" id="kicker">Welcome</span>
+      <h1 id="hero-title">Everything you need,<br>all in one place.</h1>
+      <p>Schedules, policies, forms, and learning resources for PRMC Internal Medicine — organized and always up to date.</p>
+      <div class="cta">
+        <button class="btn-white" id="browse-btn" type="button">Browse resources</button>
+        <a class="btn-ghost" id="hero2-btn" href="#">View announcements</a>
+      </div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section id="browse" class="browse" aria-labelledby="browse-title">
+    <div class="section-head">
+      <h2 id="browse-title">Browse by category</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer class="footer"><p id="footer-text"></p></footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h3 id="modal-title">Quick links</h3>
+      <button class="icon-btn" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+    <ul class="list" id="quick-list"></ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="links-config.js"></script>
+<script src="schedule-snapshot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
