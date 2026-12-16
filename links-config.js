@@ -68,6 +68,34 @@ window.HUB_CONFIG = {
         openUrl: "https://calendar.google.com/calendar/u/0/r?cid=prmcimchiefs%40gmail.com"
       },
       {
+        id: "ec6f3defa1d2508b1a1fe3213f7d5220da69704d03a998cd5cc116223e46ad0a@group.calendar.google.com",
+        name: "ICU",
+        description: "ICU rotation",
+        color: "#dc2626",
+        openUrl: "https://calendar.google.com/calendar/u/0/r?cid=ec6f3defa1d2508b1a1fe3213f7d5220da69704d03a998cd5cc116223e46ad0a%40group.calendar.google.com"
+      },
+      {
+        id: "59799fe322bea52feaf41c74ec2ff4903c49d9d2f1b5f3fba71be106954dc6cb@group.calendar.google.com",
+        name: "Wards",
+        description: "Teams, long/short call, sign-outs, nights",
+        color: "#ea580c",
+        openUrl: "https://calendar.google.com/calendar/u/0/r?cid=59799fe322bea52feaf41c74ec2ff4903c49d9d2f1b5f3fba71be106954dc6cb%40group.calendar.google.com"
+      },
+      {
+        id: "102f717a716807ac211be936edea5451dfee6b576c3f8efdfde63a99414528c8@group.calendar.google.com",
+        name: "Jeopardy",
+        description: "Jeopardy coverage",
+        color: "#ca8a04",
+        openUrl: "https://calendar.google.com/calendar/u/0/r?cid=102f717a716807ac211be936edea5451dfee6b576c3f8efdfde63a99414528c8%40group.calendar.google.com"
+      },
+      {
+        id: "f324743cfd67956060651c144dd4b5d5d3e44adf4942ccf35bdfa887fcec889c@group.calendar.google.com",
+        name: "Consults",
+        description: "Consult rotations",
+        color: "#16a34a",
+        openUrl: "https://calendar.google.com/calendar/u/0/r?cid=f324743cfd67956060651c144dd4b5d5d3e44adf4942ccf35bdfa887fcec889c%40group.calendar.google.com"
+      },
+      {
         id: "b44680487db86b4c33c31463009782b52800b5c78ecb418137e443be7b6ccfb5@group.calendar.google.com",
         name: "PRMC IM",
         description: "PRMC IM residency calendar",
